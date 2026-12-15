@@ -14,5 +14,12 @@
   },
   "devDependencies": {
     "prisma": "^6.19.0"
+  },
+  "overrides": {
+    "prisma": {
+      "@prisma/config": {
+        "effect": "^3.22.1"
+      }
+    }
   }
 }
