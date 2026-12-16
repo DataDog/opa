@@ -150,14 +150,6 @@ jobs:
           run: ubuntu-24.04
           targets: ci-go-ci-build-windows
           arch: amd64
-        - os: darwin
-          run: macos-13
-          targets: ci-build-darwin
-          arch: amd64
-        - os: darwin
-          run: macos-14
-          targets: ci-build-darwin-arm64-static
-          arch: arm64
     steps:
     - name: Check out code
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -208,8 +200,6 @@ jobs:
         include:
         - os: linux
           run: ubuntu-24.04
-        - os: darwin
-          run: macos-14
     steps:
     - name: Check out code
       uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -260,30 +250,7 @@ jobs:
       env:
         YAML_LINT_FORMAT: github
 
-  wasm:
-    name: WASM
-    runs-on: ubuntu-24.04
-    needs: [generate, check-changes]
-    if: ${{ needs.check-changes.outputs.wasm == 'true' }}
-    steps:
-    - name: Check out code
-      uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-
-    - name: Download generated artifacts
-      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
-      with:
-        name: generated
-
-    - name: Build and Test Wasm
-      run: make ci-wasm
-      timeout-minutes: 15
-
-    - name: Build and Test Wasm SDK
-      run: make ci-go-wasm-sdk-e2e-test
-      timeout-minutes: 30
-      env:
-        DOCKER_RUNNING: 0
-
+  # The wasm job is removed: this fork drops the wasm compiler (see `remove wasm compiler support`).
   check-generated:
     name: Check Generated
     runs-on: ubuntu-24.04
@@ -369,15 +336,6 @@ jobs:
           exec: opa_linux_amd64_static
           arch: amd64
           wasm: disabled
-        - os: darwin
-          run: macos-13
-          exec: opa_darwin_amd64
-          arch: amd64
-        - os: darwin
-          run: macos-14
-          exec: opa_darwin_arm64_static
-          arch: arm64
-          wasm: disabled
         - os: windows
           run: windows-latest
           exec: opa_windows_amd64.exe
@@ -396,9 +354,6 @@ jobs:
     - name: Test binaries (Rego)
       run: make ci-binary-smoke-test-rego BINARY=${{ matrix.exec }}
 
-    - name: Test binaries (Wasm)
-      run: make ci-binary-smoke-test-wasm BINARY=${{ matrix.exec }}
-      if: matrix.wasm != 'disabled'
 
   go-version-build:
     name: Go compat build/test
@@ -408,7 +363,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-14]
+        os: [ubuntu-24.04]
         version: ["1.21"]
     steps:
     - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -457,7 +412,7 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Download Regal
-      uses: StyraInc/setup-regal@33a142b1189004e0f14bf42b15972c67eecce776 #v1.0.0
+      uses: open-policy-agent/setup-regal@761188c3b435761fa254beca508a44875619648f # v2.0.0
       with:
         version: latest
 
