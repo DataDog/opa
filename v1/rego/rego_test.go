@@ -1659,11 +1659,11 @@ func TestPrepareAndCompile(t *testing.T) {
 		EvalInput(map[string]int{"y": 1}),
 	}, "[[1]]")
 
-	// Ensure that Compile still works after Prepare
-	// and its Eval has been called.
+	// Compile builds a wasm module, which this fork does not support (see
+	// "remove wasm compiler support"). Check that it fails cleanly after Prepare.
 	_, err = r.Compile(ctx)
-	if err != nil {
-		t.Errorf("Unexpected error when compiling: %s", err.Error())
+	if err == nil || err.Error() != "wasm target not supported" {
+		t.Errorf("Expected wasm target not supported error when compiling, got: %v", err)
 	}
 }
 
@@ -3125,11 +3125,11 @@ func TestPrepareAndCompileWithSchema(t *testing.T) {
 		EvalInput(map[string]int{"y": 1}),
 	}, "[[1]]")
 
-	// Ensure that Compile still works after Prepare
-	// and its Eval has been called.
+	// Compile builds a wasm module, which this fork does not support (see
+	// "remove wasm compiler support"). Check that it fails cleanly after Prepare.
 	_, err = r.Compile(ctx)
-	if err != nil {
-		t.Errorf("Unexpected error when compiling: %s", err.Error())
+	if err == nil || err.Error() != "wasm target not supported" {
+		t.Errorf("Expected wasm target not supported error when compiling, got: %v", err)
 	}
 }
 
@@ -3156,9 +3156,11 @@ x contains v if {
 		EvalInput(map[string]int{"y": 1}),
 	}, "[[[1]]]")
 
+	// Compile builds a wasm module, which this fork does not support (see
+	// "remove wasm compiler support"). Check that it fails cleanly after Prepare.
 	_, err = r.Compile(ctx)
-	if err != nil {
-		t.Errorf("Unexpected error when compiling: %s", err.Error())
+	if err == nil || err.Error() != "wasm target not supported" {
+		t.Errorf("Expected wasm target not supported error when compiling, got: %v", err)
 	}
 }
 
