@@ -5,7 +5,9 @@
 VERSION := $(shell ./build/get-build-version.sh)
 
 CGO_ENABLED ?= 1
-WASM_ENABLED ?= 1
+# This fork removes the wasm compiler, so the opa_wasm build tag (wasm SDK and
+# wasm-target tests) is off by default.
+WASM_ENABLED ?= 0
 GOFLAGS ?= "-buildmode=exe"
 
 # See https://golang.org/cmd/go/#hdr-Build_modes:
@@ -115,7 +117,7 @@ install: generate
 	$(GO) install $(GO_TAGS) -ldflags $(LDFLAGS)
 
 .PHONY: test
-test: go-test wasm-test
+test: go-test
 
 .PHONY: test-short
 test-short: go-test-short
