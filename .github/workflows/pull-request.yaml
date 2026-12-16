@@ -446,7 +446,6 @@ jobs:
       go-test,
       go-lint,
       yaml-lint,
-      wasm,
       check-generated,
       race-detector,
       smoke-test-docker-images,
