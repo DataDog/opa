@@ -8,6 +8,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 	"testing"
@@ -75,7 +76,23 @@ func TestRegoWithNDBCache(t *testing.T) {
 
 type opt func(*Query) *Query
 
+// unsupportedCaseDirs hold test cases for builtins whose topdown implementations
+// this fork excludes from the build (graphql.go and template.go are
+// `//go:build ignore`), so evaluating them fails with "unsupported built-in".
+var unsupportedCaseDirs = []string{"/graphql/", "/rendertemplate/"}
+
+func skipUnsupportedCase(t *testing.T, tc cases.TestCase) {
+	t.Helper()
+	path := filepath.ToSlash(tc.Filename)
+	for _, dir := range unsupportedCaseDirs {
+		if strings.Contains(path, dir) {
+			t.Skipf("builtin not supported in this fork: %s", tc.Filename)
+		}
+	}
+}
+
 func testRun(t *testing.T, tc cases.TestCase, regoVersion ast.RegoVersion, opts ...opt) {
+	skipUnsupportedCase(t, tc)
 
 	for k, v := range tc.Env {
 		t.Setenv(k, v)
