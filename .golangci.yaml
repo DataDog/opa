@@ -189,6 +189,12 @@ linters-settings:
         disabled: true
       - name: unused-receiver
         disabled: false
+  usetesting:
+    # With `go 1.24` in go.mod, usetesting suggests t.Context() for every
+    # context.Background()/TODO() in tests. Upstream OPA migrated its tests
+    # wholesale; this fork keeps them as-is to stay close to v1.7.1.
+    context-background: false
+    context-todo: false
 
 linters:
   disable-all: true
