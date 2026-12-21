@@ -1634,7 +1634,7 @@ func (r *Rego) Compile(ctx context.Context, opts ...CompileOption) (*CompileResu
 	return r.compileWasm(modules, queries, compileQueryType) // TODO(sr) control flow is funky here
 }
 
-func (r *Rego) compileWasm(_ []*ast.Module, queries []ast.Body, qType queryType) (*CompileResult, error) {
+func (*Rego) compileWasm(_ []*ast.Module, _ []ast.Body, _ queryType) (*CompileResult, error) {
 	return nil, errors.New("wasm target not supported")
 }
 
